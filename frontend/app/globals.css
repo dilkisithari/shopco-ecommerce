@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "DM Sans", sans-serif;
+  --color-mist: #f0f0f0;
+  --color-hero: #f2f0f1;
+  --color-sale: #ff3333;
+}
+
+body { @apply bg-white font-sans text-black antialiased; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1240px] px-4; }
+  .display { @apply font-display font-black uppercase tracking-tight; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center rounded-full bg-black px-12 py-3.5 font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-outline { @apply inline-flex cursor-pointer items-center justify-center rounded-full border border-black/10 px-12 py-3.5 font-medium transition hover:bg-black/5 disabled:opacity-40; }
+  .field { @apply w-full rounded-full bg-mist px-5 py-3 text-sm outline-none focus:ring-2 focus:ring-black/40; }
+  .card { @apply rounded-[20px] border border-black/10 p-5 md:p-6; }
+  .chip { @apply cursor-pointer rounded-full bg-mist px-5 py-2.5 text-sm text-black/60 transition peer-checked:bg-black peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-black/40; }
+}
